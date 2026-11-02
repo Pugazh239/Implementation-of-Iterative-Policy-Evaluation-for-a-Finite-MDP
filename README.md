@@ -99,24 +99,73 @@ Where:
 ## Program
 
 ```python
-
+import gymnasium as gym
+import numpy as np
+# Create FrozenLake environment
+env = gym.make("FrozenLake-v1", map_name="4x4", is_slippery=True)
+# Access the unwrapped environment to use the transition model
+env = env.unwrapped
+# Number of states and actions
+n_states = env.observation_space.n
+n_actions = env.action_space.n
+# Parameters
+gamma = 0.99
+theta = 1e-8
+# Random policy: each action has equal probability
+policy = np.ones((n_states, n_actions)) / n_actions
+# Initialize value function
+V = np.zeros(n_states)
 
 # -------------------------------------------------
 # Policy Evaluation Function
 # -------------------------------------------------
 
+def policy_evaluation(env, policy, gamma=0.99, theta=1e-8):
+    """
+    Performs iterative policy evaluation using the Bellman expectation equation.
+…
+            new_V[state] = value
+            delta = max(delta, abs(new_V[state] - V[state]))
 
-# -------------------------------------------------
-# Display Output
-# -------------------------------------------------
+        V = new_V
 
-# Change the parameters and observe the results
+        if delta < theta:
+            break
+
+    return V, iteration
+# Run policy evaluation
+V, iterations = policy_evaluation(env, policy, gamma, theta)
+
+print("Name:              Mario Viofer J")
+print("Register Number:   212223100032")
+print("Number of iterations:", iterations)
+print("\nState-Value Function:")
+print(V)
+print("\n-----------------------------------------------------------")
+print("Name:              Mario Viofer J")
+print("Register Number:   212223100032")
+print("\nState-Value Function as 4x4 Grid:")
+print(np.round(V.reshape(4, 4), 4))
+
+env.close()
+
+
+
+
+
+
+
+
 
 ```
 
 ---
 
 ## Output
+
+<img width="552" height="361" alt="Screenshot 2026-11-02 082457" src="https://github.com/user-attachments/assets/612dfe16-0c09-4d0d-bd4d-490210919ae5" />
+
+
 
 ```text
 
@@ -138,7 +187,15 @@ Iterative policy evaluation was implemented successfully using the Gymnasium Fro
 ## Inference
 
 ```text
+1. Initializes the value function V with zeros for all states.
 
+2. Creates a random policy where all actions have equal probability.
+
+3. Calculates each state's value using the Bellman expectation equation.
+
+4. Updates state values iteratively until the change is less than theta.
+
+5. Returns the final state-value function V and the number of iterations required for convergence.
 
 
 ```
