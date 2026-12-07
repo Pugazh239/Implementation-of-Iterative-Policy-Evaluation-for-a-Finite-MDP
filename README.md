@@ -136,14 +136,14 @@ def policy_evaluation(env, policy, gamma=0.99, theta=1e-8):
 # Run policy evaluation
 V, iterations = policy_evaluation(env, policy, gamma, theta)
 
-print("Name:              Mario Viofer J")
-print("Register Number:   212223100032")
+print("Name:              Pugazh sozhan.A")
+print("Register Number:   212224240121")
 print("Number of iterations:", iterations)
 print("\nState-Value Function:")
 print(V)
 print("\n-----------------------------------------------------------")
-print("Name:              Mario Viofer J")
-print("Register Number:   212223100032")
+print("Name:              Pugazh sozhan.A")
+print("Register Number:   212224240121")
 print("\nState-Value Function as 4x4 Grid:")
 print(np.round(V.reshape(4, 4), 4))
 
@@ -163,7 +163,8 @@ env.close()
 
 ## Output
 
-<img width="552" height="361" alt="Screenshot 2026-11-02 082457" src="https://github.com/user-attachments/assets/612dfe16-0c09-4d0d-bd4d-490210919ae5" />
+<img width="495" height="272" alt="Screenshot 2026-12-07 102830" src="https://github.com/user-attachments/assets/e2cb0db0-dd7b-4898-a488-5f1d737e6198" />
+
 
 
 
