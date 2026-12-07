@@ -168,15 +168,6 @@ env.close()
 
 
 
-```text
-
-Number of Iterations: 
-
-State-Value Function as 4x4 Grid:
-
-
-
-```
 ---
 
 ## Result
